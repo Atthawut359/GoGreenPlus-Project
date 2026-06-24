@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DHL GoGreen Plus Tracker Dashboard</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+}
+body {
+    background-color: #f1f2f6;
+    color: #333;
+    padding-bottom: 50px;
+}
+
+/* Header */
+header {
+    background-color: #FFCC00;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 4px solid #D40511;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+}
+.logo-area {
+    display: flex;
+    flex-direction: column;
+}
+.logo-dhl {
+    font-size: 2.4rem;
+    font-weight: 900;
+    color: #D40511;
+    font-style: italic;
+    letter-spacing: -2px;
+    line-height: 0.9;
+}
+.logo-lines {
+    width: 90px;
+    height: 4px;
+    background: #D40511;
+    margin-top: 4px;
+    position: relative;
+}
+.logo-lines::before, .logo-lines::after {
+    content: "";
+    position: absolute;
+    width: 90px;
+    height: 2px;
+    background: #D40511;
+}
+.logo-lines::before { top: -4px; }
+.logo-lines::after { bottom: -4px; }
+
+nav a {
+    color: #000;
+    text-decoration: none;
+    margin-left: 25px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+}
+nav a:hover {
+    color: #D40511;
+}
+
+/* Container */
+.container {
+    max-width: 1050px;
+    margin: auto;
+    padding: 25px 15px;
+}
+
+/* Card Common */
+.card {
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 25px 30px;
+    margin-bottom: 25px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+    border: 1px solid #e8e8e8;
+}
+.card-title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #D40511;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 6px;
+}
+.card-subtitle {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 20px;
+}
+
+/* 1. Progress Tube Section */
+.progress-tube-container {
+    background: #e0e0e0;
+    border-radius: 50px;
+    height: 32px;
+    position: relative;
+    border: 1px solid #ccc;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+    margin-bottom: 25px;
+    overflow: hidden;
+}
+.progress-tube-fill {
+    height: 100%;
+    width: 61%;
+    background: #4CAF50;
+    border-radius: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 800;
+    font-size: 0.85rem;
+    letter-spacing: 0.5px;
+    box-shadow: 2px 0 5px rgba(0,0,0,0.1);
+}
+
+.impact-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+.impact-box {
+    background: #FFFDE7;
+    border: 1px solid #FFF59D;
+    border-left: 5px solid #FFCC00;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+.impact-box.green-accent {
+    border-left-color: #2E7D32;
+}
+.impact-number {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #222;
+    margin-bottom: 5px;
+}
+.impact-label {
+    font-size: 0.75rem;
+    color: #666;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+}
+
+/* 2. Tracking Form Section */
+.track-input-group {
+    display: flex;
+    gap: 15px;
+}
+.track-input-group input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 1rem;
+    outline: none;
+    background: #fafafa;
+}
+.track-input-group input:focus {
+    border-color: #D40511;
+    background: #fff;
+}
+.btn-track {
+    background: #D40511;
+    color: #fff;
+    border: none;
+    padding: 14px 35px;
+    border-radius: 8px;
+    font-weight: 700;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: 0.2s;
+}
+.btn-track:hover {
+    background: #b5040e;
+}
+
+/* 3. Timeline (เส้นทางพัสดุของคุณ) */
+.timeline-section {
+    margin-top: 30px;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 25px;
+}
+.timeline-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    position: relative;
+    margin: 20px 0 35px 0;
+    padding: 0 20px;
+}
+.timeline-line {
+    position: absolute;
+    top: 28px;
+    left: 50px;
+    right: 50px;
+    height: 4px;
+    background: #e0e0e0;
+    z-index: 1;
+}
+.timeline-step {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    width: 140px;
+}
+.step-icon-circle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #fff;
+    border: 4px solid #ccc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+}
+/* สีแต่ละขั้นตอนตามแบบรูปภาพ */
+.timeline-step.completed .step-icon-circle {
+    border-color: #FFCC00;
+    background: #FFCC00;
+    color: #fff;
+}
+.timeline-step.completed.dhl-brand .step-icon-circle {
+    background: #FFCC00;
+    border: 4px solid #2E7D32;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="%23D40511"><path d="M2 19h19v-2H2v2zm19-4.5c0-.83-.67-1.5-1.5-1.5H18v-2h1.5c.83 0 1.5-.67 1.5-1.5V8c0-.83-.67-1.5-1.5-1.5H3C2.17 6.5 1.5 7.17 1.5 8v1.5c0 .83.67 1.5 1.5 1.5H4v2H2.5c-.83 0-1.5.67-1.5 1.5V16c0 .83.67 1.5 1.5 1.5H20c.83 0 1.5-.67 1.5-1.5v-1.5z"/></svg>');
+    background-size: 65%;
+    background-repeat: no-repeat;
+    background-position: center;
+}
+.timeline-step.active-air .step-icon-circle {
+    border-color: #D40511;
+    background: #D40511;
+    color: white;
+}
+.timeline-step.active-warehouse .step-icon-circle {
+    border-color: #b5b5b5;
+    background: #e0e0e0;
+    color: #666;
+}
+.timeline-step.active-van .step-icon-circle {
+    border-color: #b5b5b5;
+    background: #e0e0e0;
+    color: #666;
+}
+.timeline-step.success-done .step-icon-circle {
+    border-color: #2E7D32;
+    background: #2E7D32;
+    color: white;
+}
+
+.step-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #222;
+    margin-top: 12px;
+}
+.step-subtext {
+    font-size: 0.75rem;
+    color: #666;
+    margin-top: 2px;
+    line-height: 1.2;
+}
+
+/* 4. Dashboard Grid (แถบ 4 คอลัมน์) */
+.dashboard-row {
+    display: grid;
+    grid-template-columns: 26% 23% 23% 28%;
+    gap: 15px;
+    background: #FFFDE7;
+    border: 1px solid #FFE082;
+    border-radius: 12px;
+    padding: 15px;
+    margin-top: 15px;
+}
+.dash-col {
+    background: #fff;
+    border-radius: 10px;
+    padding: 15px;
+    border: 1px solid #FFE082;
+    display: flex;
+    flex-direction: column;
+}
+
+/* คอลัมน์ 1: GoGreen Plus */
+.gogreen-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 12px;
+}
+.gogreen-icon {
+    width: 36px;
+    height: 36px;
+    background: #FFCC00;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    color: #2E7D32;
+}
+.gogreen-title-text {
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+.gogreen-subtitle-text {
+    font-size: 0.7rem;
+    color: #666;
+}
+.dash-stat-item {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8rem;
+    margin-bottom: 6px;
+}
+.text-green { color: #2E7D32; font-weight: 700; }
+.badge-group {
+    display: flex;
+    gap: 4px;
+    margin-top: 8px;
+    margin-bottom: 12px;
+}
+.dash-badge {
+    padding: 3px 6px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+}
+.dash-badge.green { background: #E8F5E9; color: #2E7D32; }
+.dash-badge.orange { background: #EFEBE9; color: #5D4037; }
+
+.btn-upgrade {
+    width: 100%;
+    background: #fff;
+    border: 1.5px solid #D40511;
+    color: #D40511;
+    padding: 6px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: center;
+    margin-top: auto;
+}
+
+/* คอลัมน์ 2: ECO Score */
+.eco-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+.eco-icon {
+    width: 28px;
+    height: 28px;
+    background: #2E7D32;
+    color: #fff;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+}
+.eco-labels {
+    font-size: 0.65rem;
+    color: #666;
+    margin-bottom: 8px;
+}
+.badge-mini-blue {
+    background: #E3F2FD;
+    color: #1565C0;
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 0.65rem;
+    font-weight: 600;
+    display: inline-block;
+    margin-top: 4px;
+}
+
+/* คอลัมน์ 3: Thailand Eco Rank Bars */
+.rank-bar-item {
+    margin-bottom: 8px;
+}
+.rank-bar-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.7rem;
+    font-weight: 600;
+    margin-bottom: 2px;
+}
+.rank-bar-bg {
+    background: #eee;
+    height: 6px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+.rank-bar-fill {
+    height: 100%;
+    background: #1565C0;
+}
+
+/* คอลัมน์ 4: Leaderboard Table */
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.72rem;
+}
+.leaderboard-table tr {
+    border-bottom: 1px solid #f2f2f2;
+}
+.leaderboard-table tr:last-child {
+    border-bottom: none;
+}
+.leaderboard-table td {
+    padding: 3px 2px;
+}
+.row-highlight {
+    background: #E8F5E9;
+    font-weight: 700;
+    color: #2E7D32;
+    border-radius: 4px;
+}
+
+/* Share Section 아래쪽 */
+.share-bar {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 30px;
+    margin-top: 15px;
+    padding-top: 10px;
+}
+.share-qr-area {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.85rem;
+    font-weight: 700;
+}
+.qr-box-mock {
+    width: 36px;
+    height: 36px;
+    background: #fff;
+    border: 1px solid #aaa;
+    padding: 2px;
+    display: flex;
+    flex-wrap: wrap;
+}
+.qr-box-mock div {
+    width: 50%;
+    height: 50%;
+    border: 2px solid #000;
+}
+.btn-red-share {
+    background: #D40511;
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+/* 5. DHL Delivery Clicker (มินิเกมดักจับสไตล์ POP CAT) */
+.game-card {
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+.game-layout {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 50px;
+    margin: 20px 0;
+}
+.van-container {
+    position: relative;
+    width: 260px;
+    height: 140px;
+}
+/* วาดรถ DHL ขึ้นมาใหม่แบบในรูปเป๊ะๆ */
+.dhl-van-graphic {
+    width: 240px;
+    height: 120px;
+    background: #FFCC00;
+    border: 3px solid #000;
+    border-radius: 15px 45px 15px 15px;
+    position: relative;
+    cursor: pointer;
+    user-select: none;
+    transition: transform 0.05s;
+    box-shadow: 0 6px 0px #222;
+}
+.dhl-van-graphic:active {
+    transform: scale(0.98) translateY(4px);
+    box-shadow: 0 2px 0px #222;
+}
+.van-window {
+    position: absolute;
+    top: 10px;
+    right: 12px;
+    width: 45px;
+    height: 42px;
+    background: #333;
+    border-radius: 0 24px 0 0;
+}
+.van-logo-text {
+    position: absolute;
+    top: 32px;
+    left: 25px;
+    font-size: 3.2rem;
+    font-weight: 900;
+    color: #D40511;
+    font-style: italic;
+    letter-spacing: -3px;
+    line-height: 1;
+}
+.van-decor-lines {
+    position: absolute;
+    bottom: 25px;
+    left: 25px;
+    width: 120px;
+    height: 4px;
+    background: #D40511;
+}
+.van-decor-lines::before, .van-decor-lines::after {
+    content: "";
+    position: absolute;
+    width: 120px;
+    height: 3px;
+    background: #D40511;
+}
+.van-decor-lines::before { top: -8px; }
+.van-decor-lines::after { bottom: -8px; }
+
+.van-wheels {
+    position: absolute;
+    bottom: -18px;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 0 35px;
+}
+.van-wheel {
+    width: 40px;
+    height: 40px;
+    background: #444;
+    border-radius: 50%;
+    border: 6px solid #fff;
+    box-shadow: 0 4px 0px #222;
+}
+
+/* ส่วนของน้องแมว POP CAT */
+.popcat-container {
+    width: 140px;
+    height: 140px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+}
+.popcat-img {
+    width: 120px;
+    height: auto;
+    user-select: none;
+}
+.popcat-label {
+    position: absolute;
+    top: -15px;
+    font-size: 0.85rem;
+    font-weight: 900;
+    color: #D40511;
+    letter-spacing: 0.5px;
+}
+
+.counter-text {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: #222;
+    margin-top: 15px;
+}
+.counter-text span {
+    color: #D40511;
+}
+
+/* ส่วนเอฟเฟกต์แต้มเด้งเวลาคลิก (+1) */
+.click-effect {
+    position: absolute;
+    color: #2E7D32;
+    font-weight: 900;
+    font-size: 1.4rem;
+    animation: floatUp 0.4s ease-out forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+@keyframes floatUp {
+    0% { opacity: 1; transform: translateY(0) scale(1); }
+    100% { opacity: 0; transform: translateY(-40px) scale(1.2); }
+}
+</style>
+</head>
+<body>
+
+<header>
+    <div class="logo-area">
+        <div class="logo-dhl">DHL</div>
+        <div class="logo-lines"></div>
+    </div>
+    <nav>
+        <a href="#">HOME</a>
+        <a href="#">OUR MISSION</a>
+        <a href="#">SERVICES</a>
+    </nav>
+</header>
+
+<div class="container">
+    
+    <div class="card">
+        <div class="card-title">🌍 DHL GoGreen Plus: Our Community Impact</div>
+        <div class="card-subtitle">ติดตามการลดคาร์บอนและผลกระทบเชิงบวกต่อสิ่งแวดล้อมจากผู้ใช้งานทั่วโลก</div>
+        
+        <div class="progress-tube-container">
+            <div class="progress-tube-fill">61% PROGRESS</div>
+        </div>
+        
+        <div class="impact-grid">
+            <div class="impact-box">
+                <div class="impact-number">12,345,678</div>
+                <div class="impact-label">TOTAL PARTICIPANTS</div>
+            </div>
+            <div class="impact-box">
+                <div class="impact-number">152,345,678</div>
+                <div class="impact-label">TOTAL GREEN POINTS COLLECTED</div>
+            </div>
+            <div class="impact-box green-accent">
+                <div class="impact-number">25,000,000</div>
+                <div class="impact-label">CURRENT MILESTONE TARGET</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title">📦 Shipment Tracking & Green Status</div>
+        
+        <div class="track-input-group">
+            <input type="text" id="trackingInput" placeholder="กรอกหมายเลขพัสดุของคุณ เช่น JD01460000" value="TH2024-88821">
+            <button class="btn-track" onclick="triggerTrack()">ตรวจสอบสถานะ</button>
+        </div>
+        
+        <div class="timeline-section">
+            
+            <div class="timeline-container">
+                <div class="timeline-line"></div>
+                
+                <div class="timeline-step completed">
+                    <div class="step-icon-circle">📍</div>
+                    <div class="step-label">ส่งที่สาขา</div>
+                    <div class="step-subtext">ServicePoint</div>
+                </div>
+                
+                <div class="timeline-step active-air">
+                    <div class="step-icon-circle">✈️</div>
+                    <div class="step-label">ขนส่งทางอากาศ</div>
+                    <div class="step-subtext">ใช้ SAF</div>
+                </div>
+                
+                <div class="timeline-step active-warehouse">
+                    <div class="step-icon-circle">🏢</div>
+                    <div class="step-label">คลังปลายทาง</div>
+                    <div class="step-subtext">พลังงาน<br>หมุนเวียน</div>
+                </div>
+                
+                <div class="timeline-step active-van">
+                    <div class="step-icon-circle">🚚</div>
+                    <div class="step-label">ส่งถึงบ้าน</div>
+                    <div class="step-subtext">รถ EV</div>
+                </div>
+                
+                <div class="timeline-step success-done">
+                    <div class="step-icon-circle">✓</div>
+                    <div class="step-label">ถึงมือผู้รับ</div>
+                    <div class="step-subtext">ลด 0 คาร์บอน</div>
+                </div>
+            </div>
+            
+            <div class="dashboard-row">
+                
+                <div class="dash-col">
+                    <div class="gogreen-header">
+                        <div class="gogreen-icon">🌱</div>
+                        <div>
+                            <div class="gogreen-title-text">GoGreen Plus</div>
+                            <div class="gogreen-subtitle-text">อัปเกรดเพื่อช่วยโลกได้ 2 เท่า</div>
+                        </div>
+                    </div>
+                    <div class="dash-stat-item"><span>TAP Power</span><span class="text-green">2x แต้ม</span></div>
+                    <div class="dash-stat-item"><span>CO₂ ที่ลดได้เพิ่ม</span><span class="text-green">+124 g</span></div>
+                    <div class="badge-group">
+                        <span class="dash-badge green">Green Sender</span>
+                        <span class="dash-badge orange">Certificate</span>
+                    </div>
+                    <button class="btn-upgrade">อัปเกรด GoGreen Plus</button>
+                </div>
+                
+                <div class="dash-col">
+                    <div class="eco-header">
+                        <div class="eco-icon">📄</div>
+                        <div style="font-size:0.75rem; font-weight:700;">ECO Score ของคุณ</div>
+                    </div>
+                    <div class="eco-labels">
+                        พัสดุ <span id="lblParcel">#TH2024-88821</span>
+                    </div>
+                    <div class="dash-stat-item"><span>CO₂ ที่ลดได้</span><span class="text-green">124 g</span></div>
+                    <div class="dash-stat-item" style="font-size:0.65rem; color:#666;"><span>เที่ยวบิน SAF</span><span>TG-DHL BKK➔LHR</span></div>
+                    <div class="dash-stat-item" style="font-size:0.65rem; color:#666;"><span>รถ EV ระยะทาง</span><span>4.2 km</span></div>
+                    <div>
+                        <span class="badge-mini-blue">SAF Powered</span>
+                        <span class="badge-mini-blue" style="background:#E8F5E9; color:#2E7D32;">EV Delivered</span>
+                    </div>
+                </div>
+                
+                <div class="dash-col">
+                    <div class="gogreen-header">
+                        <div class="gogreen-icon" style="background:#1565C0; color:white;">🏆</div>
+                        <div>
+                            <div class="gogreen-title-text">Thailand Eco Rank</div>
+                            <div class="gogreen-subtitle-text">ไทยทำได้ดีขึ้นแค่ไหน</div>
+                        </div>
+                    </div>
+                    <div class="rank-bar-item">
+                        <div class="rank-bar-label"><span>เดือนนี้</span><span>73.2 t</span></div>
+                        <div class="rank-bar-bg"><div class="rank-bar-fill" style="width: 73%;"></div></div>
+                    </div>
+                    <div class="rank-bar-item">
+                        <div class="rank-bar-label"><span>เดือนที่แล้ว</span><span>58.1 t</span></div>
+                        <div class="rank-bar-bg"><div class="rank-bar-fill" style="width: 58%; background:#aaa;"></div></div>
+                    </div>
+                    <div class="rank-bar-item">
+                        <div class="rank-bar-label"><span>เป้าหมาย</span><span>100 t</span></div>
+                        <div class="rank-bar-bg"><div class="rank-bar-fill" style="width: 40%; background:#bbb;"></div></div>
+                    </div>
+                </div>
+                
+                <div class="dash-col" style="padding: 10px;">
+                    <table class="leaderboard-table">
+                        <tr><td>1</td><td>🇩🇪 Germany</td><td align="right">312 t</td></tr>
+                        <tr><td>2</td><td>🇺🇸 USA</td><td align="right">284 t</td></tr>
+                        <tr><td>3</td><td>🇳🇱 Netherlands</td><td align="right">249 t</td></tr>
+                        <tr><td>4</td><td>🇬🇧 UK</td><td align="right">224 t</td></tr>
+                        <tr><td>5</td><td>🇸🇬 Singapore 🔥</td><td align="right">182 t</td></tr>
+                        <tr class="row-highlight"><td>10</td><td>🇹🇭 Thailand 🔥</td><td align="right">73 t</td></tr>
+                    </table>
+                </div>
+                
+            </div>
+            
+            <div class="share-bar">
+                <div class="share-qr-area">
+                    <div class="qr-box-mock">
+                        <div></div><div></div><div></div><div></div>
+                    </div>
+                    <span>ส่งพลังให้ทีมไทย</span>
+                </div>
+                <button class="btn-red-share" onclick="alert('แชร์ข้อมูลและร่วมส่งพลังสำเร็จ!')">แชร์ผลลัพธ์ของฉัน</button>
+            </div>
+            
+        </div>
+    </div>
+
+    <div class="card game-card">
+        <div class="card-title" style="justify-content: center;">🚚 DHL Delivery Clicker</div>
+        <div class="card-subtitle">คลิกที่รถขนส่งสีเหลืองเพื่อช่วยขับส่งความสุขและสะสมยอดคลิก!</div>
+        
+        <div class="game-layout">
+            <div class="van-container">
+                <div class="dhl-van-graphic" id="dhlVanBtn">
+                    <div class="van-window"></div>
+                    <div class="van-logo-text">DHL</div>
+                    <div class="van-decor-lines"></div>
+                    <div class="van-wheels">
+                        <div class="van-wheel"></div>
+                        <div class="van-wheel"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="popcat-container" style="position:relative;">
+                <div class="popcat-label">POP CAT!</div>
+                <img src="https://popcat.click/img/p.999d4512.png" id="popcatImg" class="popcat-img" alt="Popcat">
+            </div>
+        </div>
+        
+        <div class="counter-text">Clicks: <span id="clickScore">0</span></div>
+    </div>
+
+</div>
+
+<script>
+// จัดการส่วนเปลี่ยนเลขพัสดุเมื่อกรอกฟอร์ม
+function triggerTrack() {
+    const inputVal = document.getElementById('trackingInput').value;
+    if(inputVal.trim() !== "") {
+        document.getElementById('lblParcel').innerText = "#" + inputVal;
+    }
+}
+
+// ลอจิกมินิเกม Clicker รถขนส่งร่วมกับแมว POP CAT
+let scoreCount = 0;
+const dhlVanBtn = document.getElementById('dhlVanBtn');
+const popcatImg = document.getElementById('popcatImg');
+const clickScoreDisplay = document.getElementById('clickScore');
+
+// ลิงก์รูปภาพของน้องแมวเวลากลางและเวลาอ้าปากแบบ POP CAT
+const catNormal = "https://popcat.click/img/p.999d4512.png";
+const catOpenMouth = "https://popcat.click/img/op.353767eb.png";
+
+dhlVanBtn.addEventListener('click', (e) => {
+    // เพิ่มคะแนน
+    scoreCount++;
+    clickScoreDisplay.innerText = scoreCount;
+    
+    // ทำให้น้องแมวอ้าปาก
+    popcatImg.src = catOpenMouth;
+    
+    // สร้างเอฟเฟกต์ตัวเลข +1 ลอยขึ้นมา ณ จุดที่คลิก
+    createFloatingText(e);
+    
+    // ตั้งเวลาให้น้องแมวหุบปากลงหลังคลิกเสร็จแป๊บเดียว
+    setTimeout(() => {
+        popcatImg.src = catNormal;
+    }, 120);
+});
+
+function createFloatingText(e) {
+    const effect = document.createElement('div');
+    effect.className = 'click-effect';
+    effect.innerText = '+1';
+    
+    // หาตำแหน่งที่คลิกบนกล่อง
+    const rect = dhlVanBtn.getBoundingClientRect();
+    effect.style.left = (e.clientX - rect.left) + 'px';
+    effect.style.top = (e.clientY - rect.top) + 'px';
+    
+    dhlVanBtn.appendChild(effect);
+    
+    // ลบ Element ทิ้งเมื่อแอนิเมชันจบ
+    setTimeout(() => {
+        effect.remove();
+    }, 400);
+}
+</script>
+</body>
+</html>
